@@ -91,7 +91,7 @@ func TestDetectionByEnvironment(t *testing.T) {
 		},
 		"TERM set to xterm": {
 			environ:  []string{"TERM=xterm"},
-			expected: ANSI,
+			expected: ANSI256,
 		},
 		"TERM is set to rio": {
 			environ:  []string{"TERM=rio"},
