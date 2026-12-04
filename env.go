@@ -21,7 +21,7 @@ const dumbTerm = "dumb"
 //
 // The rules as follows:
 //   - TERM=dumb is always treated as NoTTY unless CLICOLOR_FORCE=1 is set.
-//   - If COLORTERM=truecolor, and the profile is not NoTTY, it gest upgraded to TrueColor.
+//   - If COLORTERM=truecolor, and the profile is not NoTTY, it gets upgraded to TrueColor.
 //   - Using any 256 color terminal (e.g. TERM=xterm-256color) will set the profile to ANSI256.
 //   - Using any color terminal (e.g. TERM=xterm-color) will set the profile to ANSI.
 //   - Using CLICOLOR=1 without TERM defined should be treated as ANSI if the
