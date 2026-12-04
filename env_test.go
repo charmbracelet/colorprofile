@@ -103,7 +103,7 @@ var cases = []struct {
 		environ: []string{
 			"TERM=xterm",
 		},
-		expected: ANSI,
+		expected: ANSI256,
 	},
 	{
 		name: "xterm, NO_COLOR=1",
@@ -119,7 +119,7 @@ var cases = []struct {
 			"TERM=xterm",
 			"CLICOLOR=1",
 		},
-		expected: ANSI,
+		expected: ANSI256,
 	},
 	{
 		name: "xterm, CLICOLOR_FORCE=1",
@@ -127,7 +127,15 @@ var cases = []struct {
 			"TERM=xterm",
 			"CLICOLOR_FORCE=1",
 		},
-		expected: ANSI,
+		expected: ANSI256,
+	},
+	{
+		name: "xterm, COLORTERM=truecolor",
+		environ: []string{
+			"TERM=xterm",
+			"COLORTERM=truecolor",
+		},
+		expected: TrueColor,
 	},
 	{
 		name: "xterm-16color",

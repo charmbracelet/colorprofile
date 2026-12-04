@@ -23,6 +23,7 @@ const dumbTerm = "dumb"
 //   - TERM=dumb is always treated as NoTTY unless CLICOLOR_FORCE=1 is set.
 //   - If COLORTERM=truecolor, and the profile is not NoTTY, it gest upgraded to TrueColor.
 //   - Using any 256 color terminal (e.g. TERM=xterm-256color) will set the profile to ANSI256.
+//   - TERM=xterm will set the profile to ANSI256.
 //   - Using any color terminal (e.g. TERM=xterm-color) will set the profile to ANSI.
 //   - Using CLICOLOR=1 without TERM defined should be treated as ANSI if the
 //     output is a terminal.
@@ -60,6 +61,7 @@ func Detect(output io.Writer, env []string) Profile {
 //   - TERM=dumb is always treated as NoTTY unless CLICOLOR_FORCE=1 is set.
 //   - If COLORTERM=truecolor, and the profile is not NoTTY, it gest upgraded to TrueColor.
 //   - Using any 256 color terminal (e.g. TERM=xterm-256color) will set the profile to ANSI256.
+//   - TERM=xterm will set the profile to ANSI256.
 //   - Using any color terminal (e.g. TERM=xterm-color) will set the profile to ANSI.
 //   - Using CLICOLOR=1 without TERM defined should be treated as ANSI if the
 //     output is a terminal.
@@ -168,6 +170,11 @@ func envColorProfile(env environ) (p Profile) {
 		if p < ANSI256 {
 			p = ANSI256
 		}
+	case term == "xterm":
+		// Plain xterm is the TERM that Docker, Kubernetes and node-pty (behind
+		// most xterm.js web terminals) set regardless of the real terminal.
+		// In practice, the terminals behind it all support 256 colors.
+		p = ANSI256
 	case strings.HasPrefix(term, "xterm"):
 		if p < ANSI {
 			p = ANSI
