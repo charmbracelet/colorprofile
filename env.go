@@ -162,7 +162,8 @@ func envColorProfile(env environ) (p Profile) {
 		strings.Contains(term, "kitty"),
 		strings.Contains(term, "rio"),
 		strings.Contains(term, "st"),
-		strings.Contains(term, "wezterm"):
+		strings.Contains(term, "wezterm"),
+		strings.Contains(term, "witty"):
 		return TrueColor
 	case strings.HasPrefix(term, "tmux"), strings.HasPrefix(term, "screen"):
 		if p < ANSI256 {
