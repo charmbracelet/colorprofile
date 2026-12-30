@@ -228,6 +228,13 @@ var cases = []struct {
 		},
 		expected: TrueColor,
 	},
+	{
+		name: "witty truecolor terminal",
+		environ: []string{
+			"TERM=xterm-witty",
+		},
+		expected: TrueColor,
+	},
 }
 
 func TestEnvColorProfile(t *testing.T) {
